@@ -28,6 +28,12 @@ pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub type Result<T, E = anyhow::Error> = std::result::Result<T, E>;
 
 pub fn main() {
+    #[cfg(target_os = "linux")]
+    {
+        std::env::set_var("WINIT_UNIX_BACKEND", "x11");
+        std::env::remove_var("WAYLAND_DISPLAY");
+    }
+
     let opts_result = cli::get_opts();
 
     #[cfg(debug_assertions)]
